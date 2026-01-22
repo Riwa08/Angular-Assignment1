@@ -1,0 +1,51 @@
+<div class="result-container">
+  <h2>Quiz Finished</h2>
+
+  <p class="score">
+    Final Score:
+    <strong>{{ score }}</strong> /
+    <strong>{{ quiz.maxScore }}</strong>
+  </p>
+
+  <table class="result-table">
+    <thead>
+      <tr>
+        <th>Question</th>
+        <th>Your Answer</th>
+        <th>Correct Answer</th>
+        <th>Marks</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let q of quiz.questions">
+        <td>{{ q.title }}</td>
+
+        <td>
+          {{ answers[q.id] || 'Not Answered' }}
+        </td>
+
+        <td>{{ q.correctAnswer }}</td>
+
+        <td
+          [ngClass]="{
+            correct: answers[q.id] === q.correctAnswer,
+            wrong: answers[q.id] && answers[q.id] !== q.correctAnswer
+          }"
+        >
+          {{
+            answers[q.id] === q.correctAnswer
+              ? '+' + q.marksIfCorrect
+              : answers[q.id]
+              ? '-' + q.negativeMark
+              : '0'
+          }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <button class="restart-btn" (click)="restart()">
+    Restart Quiz
+  </button>
+</div>

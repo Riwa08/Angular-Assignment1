@@ -1,0 +1,11 @@
+<div *ngFor="let opt of question.options">
+  <label>
+    <input
+      type="radio"
+      [name]="question.id.toString()"
+      [value]="opt"
+      [(ngModel)]="selected"
+      (change)="onSelect()" />
+    {{ opt }}
+  </label>
+</div>

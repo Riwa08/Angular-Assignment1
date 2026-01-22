@@ -1,0 +1,43 @@
+<div class="quiz-card">
+
+  <h1 class="title">🎯 Welcome to the Quiz App</h1>
+
+  <p class="subtitle">
+    Test your knowledge and challenge yourself!
+  </p>
+
+  <div class="rules">
+    <h3>📌 Quiz Guidelines</h3>
+    <ul>
+      <li>⏱️ Total time: <strong>60 seconds</strong></li>
+      <li>❓ Total questions: <strong>2</strong></li>
+      <li>🚫 Do not refresh or leave the page</li>
+      <li>🧮 Negative marking may apply</li>
+      <li>⚠️ Quiz auto-submits when time is over</li>
+    </ul>
+  </div>
+
+  <div class="selection">
+    <label>Select Quiz Category</label>
+
+    <select [(ngModel)]="selected">
+      <option [ngValue]="undefined">-- Select Quiz --</option>
+      <option *ngFor="let q of quizzes" [ngValue]="q">
+        {{ q.category }}
+      </option>
+    </select>
+  </div>
+
+  <div class="actions">
+    <button
+      (click)="start()"
+      [disabled]="!selected || starting">
+      Start Quiz
+    </button>
+  </div>
+
+  <p *ngIf="starting" class="countdown">
+    Quiz starting in {{ countdown }}...
+  </p>
+
+</div>
